@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fresh Farm Market — fresh vegetables and fruits in Katpadi, Vellore.">
+<title>Fresh Farm Market | Farm Fresh Produce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+<div class="topline">Fresh from the farm · Local service in and around Katpadi</div>
+<header><a class="logo" href="#home">🌱 <span>Fresh Farm <b>Market</b><small>GOOD FOOD, GROWN WITH CARE</small></span></a>
+<button class="menu" id="menu">☰</button><nav id="nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#story">Our farm</a><a href="#contact">Contact</a></nav>
+<button class="cart-open" id="cart-open">🛒 Cart <b id="count">0</b></button></header>
+<main>
+<section class="hero" id="home"><div><span class="pill">🌿 FRESHNESS YOU CAN TRUST</span><h1>From our farm<br>to <em>your table.</em></h1><p>Bring home fresh vegetables and seasonal fruits. Simple shopping, honest produce, and friendly local service.</p><a class="btn" href="#shop">Shop produce →</a><div class="proof">✓ Fresh selections　 ✓ Local service　 ✓ Easy ordering</div></div>
+<div class="hero-art"><div class="sun"></div><div class="bowl">🥬 🍅 🥕 🍊 🥑</div><div class="note">🌾 <span><b>Fresh picks</b><small>Selected with care</small></span></div></div></section>
+<section class="benefits"><article>🌱 <span><b>Farm fresh</b><small>Carefully selected produce</small></span></article><article>📍 <span><b>Locally focused</b><small>Serving Katpadi and Vellore</small></span></article><article>💚 <span><b>Easy ordering</b><small>Order directly with us</small></span></article></section>
+<section class="section" id="shop"><div class="heading"><div><label>THE FRESH COLLECTION</label><h2>Good things <em>in season.</em></h2><p>Pick your favourites and add them to your basket.</p></div><input id="search" type="search" placeholder="Search produce..." aria-label="Search produce"></div>
+<div class="filters"><button class="active" data-filter="All">All produce</button><button data-filter="Vegetables">Vegetables</button><button data-filter="Fruits">Fruits</button><small>Sample catalogue · Prices in ₹</small></div><div class="products" id="products"></div><p id="empty" hidden>No products match your search.</p></section>
+<section class="story section" id="story"><div class="story-art">🌾<span>GROWN WITH CARE</span></div><div><label>A LITTLE ABOUT US</label><h2>Fresh choices for <em>happy homes.</em></h2><p>Fresh Farm Market makes it easier to bring fruits and vegetables to your family. Browse our catalogue, choose what you need, and send your order directly to us.</p><a href="#contact" class="textlink">Get in touch →</a></div></section>
+<section class="banner"><div><label>READY TO FILL YOUR BASKET?</label><h2>Your next fresh meal starts here.</h2><p>Add products to your cart and send your order through WhatsApp.</p></div><a class="lightbtn" href="#shop">Start shopping →</a></section>
+</main>
+<footer id="contact"><div><a class="logo" href="#home">🌱 <span>Fresh Farm <b>Market</b><small>GOOD FOOD, GROWN WITH CARE</small></span></a><p>Fresh choices for happy homes.</p></div><div><b>Contact us</b><p>Katpadi, Vellore – 632059</p><p><a href="tel:7904960995">7904960995</a> · <a href="tel:9994040749">9994040749</a></p><a href="mailto:nk230451@gmail.com">nk230451@gmail.com</a></div><small class="copyright">© <span id="year"></span> Fresh Farm Market. All rights reserved.</small></footer>
+<div class="shade" id="shade"></div><aside class="drawer" id="drawer"><div class="drawerhead"><div><label>YOUR BASKET</label><h2>Shopping cart</h2></div><button id="close">×</button></div><div id="items" class="items"><p>Your basket is empty. Add some fresh picks!</p></div><div class="checkout"><div class="total">Estimated total <b id="total">₹0</b></div><p>Availability and final prices will be confirmed by our team.</p><button class="btn" id="order">Order on WhatsApp →</button></div></aside><div class="toast" id="toast"></div>
+</body></html>
