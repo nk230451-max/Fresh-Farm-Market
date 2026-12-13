@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fresh Farm Market - fresh vegetables and fruits delivered from farm to home.">
+  <title>Fresh Farm Market | Fresh Vegetables & Fruits</title>
+  <style>
+    :root {
+      --green: #267a43;
+      --dark: #173d27;
+      --light: #f4f8ef;
+      --accent: #f2b84b;
+      --text: #263329;
+      --muted: #68766b;
+      --white: #fff;
+      --shadow: 0 12px 35px rgba(26, 65, 39, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--text); line-height: 1.6; background: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 16px max(5%, calc((100% - 1160px)/2)); background: #fff; position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 14px rgba(0,0,0,.05); }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--dark); font-size: 1.2rem; font-weight: 700; white-space: nowrap; }
+    .brand-mark { font-size: 1.6rem; }
+    nav { display: flex; gap: 26px; color: #526257; font-weight: 600; }
+    nav a:hover { color: var(--green); }
+    .cart-button, .primary-button, .add-button, .submit-button { border: 0; border-radius: 999px; background: var(--green); color: white; padding: 11px 19px; font-weight: 700; cursor: pointer; }
+    .cart-button:hover, .primary-button:hover, .add-button:hover, .submit-button:hover { background: var(--dark); }
+    .hero { max-width: 1160px; margin: 34px auto 26px; padding: 60px 6%; border-radius: 28px; background: linear-gradient(115deg, #edf6e9, #fff8e9); display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .hero-copy { max-width: 560px; }
+    .eyebrow { color: var(--green); letter-spacing: .13em; font-size: .76rem; font-weight: 800; margin: 0 0 10px; }
+    h1 { color: var(--dark); font-size: clamp(2.4rem, 5vw, 4.3rem); line-height: 1.08; margin: 0 0 18px; }
+    h1 span { color: var(--green); }
+    .hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: 1.08rem; margin-bottom: 26px; }
+    .primary-button { display: inline-block; }
+    .hero-art { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; max-width: 390px; font-size: clamp(2.7rem, 6vw, 5rem); }
+    .hero-art span { display: grid; place-items: center; width: 105px; height: 105px; border-radius: 28px; background: rgba(255,255,255,.78); box-shadow: var(--shadow); }
+    .benefits { max-width: 1100px; margin: 28px auto 70px; padding: 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .benefits div { padding: 18px; border: 1px solid #e9efe7; border-radius: 16px; color: var(--green); font-size: 1.15rem; }
+    .benefits b, .benefits small { display: block; color: var(--text); }
+    .benefits small { color: var(--muted); font-size: .85rem; margin-top: 3px; }
+    .products-section { max-width: 1160px; margin: 0 auto 75px; padding: 0 22px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    h2 { color: var(--dark); font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0 0 8px; }
+    #search { width: min(100%, 310px); border: 1px solid #dce6dc; border-radius: 999px; padding: 12px 17px; outline-color: var(--green); }
+    .filters { display: flex; gap: 10px; margin: 22px 0; }
+    .filter { border: 1px solid #dce6dc; border-radius: 999px; background: white; padding: 9px 17px; cursor: pointer; color: var(--text); }
+    .filter.active { background: var(--dark); border-color: var(--dark); color: white; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product-card { border: 1px solid #edf0eb; border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+    .product-picture { display: grid; place-items: center; min-height: 135px; border-radius: 14px; background: var(--light); font-size: 4.2rem; }
+    .product-card h3 { margin: 13px 0 2px; color: var(--dark); }
+    .product-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 13px; }
+    .price { color: var(--green); font-weight: 800; }
+    .unit { color: var(--muted); font-size: .86rem; }
+    .add-button { padding: 9px 15px; }
+    .about { max-width: 1160px; margin: 0 auto 65px; padding: 36px; display: flex; align-items: center; gap: 25px; background: var(--light); border-radius: 22px; }
+    .about-icon { font-size: 4rem; }
+    .about p:last-child { color: var(--muted); margin-bottom: 0; }
+    .order-section { max-width: 850px; margin: 0 auto 70px; padding: 0 22px; }
+    .order-panel { padding: 28px; border: 1px solid #e7eee5; border-radius: 20px; box-shadow: var(--shadow); }
+    .order-panel > p { color: var(--muted); margin-top: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid label { display: block; font-weight: 700; font-size: .9rem; }
+    .form-grid input, .form-grid textarea { display: block; width: 100%; margin-top: 6px; border: 1px solid #dce6dc; border-radius: 10px; padding: 12px; outline-color: var(--green); }
+    .full-width { grid-column: 1 / -1; }
+    .submit-button { margin-top: 16px; }
+    footer { background: #173d27; color: #e9f1e9; padding: 34px max(5%, calc((100% - 1160px)/2)); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .footer-brand { color: white; }
+    footer p { color: #c8d7ca; margin: 7px 0; }
+    .copyright { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.18); padding-top: 16px; font-size: .85rem; }
+    .cart-note { color: var(--muted); font-size: .9rem; margin: 10px 0 0; }
+    @media (max-width: 760px) {
+      .site-header { flex-wrap: wrap; padding: 13px 5%; }
+      nav { order: 3; width: 100%; justify-content: center; gap: 20px; }
+      .hero { margin: 18px 12px; padding: 35px 24px; flex-direction: column; align-items: flex-start; }
+      .hero-art { align-self: center; }
+      .hero-art span { width: 75px; height: 75px; }
+      .benefits { grid-template-columns: 1fr; margin-bottom: 48px; }
+      .section-heading { align-items: stretch; flex-direction: column; }
+      #search { width: 100%; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .product-card { padding: 12px; }
+      .product-picture { min-height: 100px; font-size: 3rem; }
+      .about { margin: 0 12px 45px; padding: 24px; }
+      footer { grid-template-columns: 1fr; padding: 30px 6%; }
+      .copyright { grid-column: auto; }
+    }
+    @media (max-width: 430px) {
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .product-meta { align-items: flex-start; flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; }
+      .full-width { grid-column: auto; }
+      .about { align-items: flex-start; flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Fresh Farm Market home">
+      <span class="brand-mark" aria-hidden="true">🌱</span>
+      <span>Fresh Farm <b>Market</b></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-button" id="cart-toggle" type="button" aria-label="Go to order form">
+      🛒 Cart <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">FRESH FROM THE FARM</p>
+        <h1>Good food.<br><span>Grown with care.</span></h1>
+        <p>Shop fresh vegetables and juicy fruits for your everyday table.</p>
+        <a class="primary-button" href="#products">Shop fresh produce</a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustrations of fresh vegetables and fruits">
+        <span>🥬</span><span>🍅</span><span>🥕</span><span>🍊</span><span>🥑</span>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Our benefits">
+      <div>🌿 <b>Farm fresh</b><small>Carefully selected produce</small></div>
+      <div>🚚 <b>Local delivery</b><small>Freshness at your doorstep</small></div>
+      <div>❤️ <b>Good for you</b><small>Everyday fruits and vegetables</small></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR PRODUCE</p><h2>Shop fresh picks</h2></div>
+        <input id="search" type="search" placeholder="Search vegetables or fruits…" aria-label="Search products">
+      </div>
+      <div class="filters" aria-label="Product categories">
+        <button class="filter active" type="button" data-category="All">All</button>
+        <button class="filter" type="button" data-category="Vegetables">Vegetables</button>
+        <button class="filter" type="button" data-category="Fruits">Fruits</button>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-icon" aria-hidden="true">🌾</div>
+      <div>
+        <p class="eyebrow">FROM OUR FARM TO YOUR HOME</p>
+        <h2>Freshness you can feel good about.</h2>
+        <p>At Fresh Farm Market, we make it easy to bring fresh fruits and vegetables to your family. Choose your produce and send us your order using the form below.</p>
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="order-panel">
+        <p class="eyebrow">WE'RE READY TO HELP</p>
+        <h2>Place Your Order</h2>
+        <p>Add products to your cart, then enter your details and submit your order request.</p>
+        <form action="https://formspree.io/f/mvkrarvd" method="POST" id="order-form">
+          <div class="form-grid">
+            <label>Your name
+              <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+            </label>
+            <label>Your email
+              <input type="email" name="email" placeholder="Your email" autocomplete="email" required>
+            </label>
+            <label class="full-width">Phone number
+              <input type="tel" name="phone" placeholder="Your phone number" autocomplete="tel" required>
+            </label>
+            <label class="full-width">Order details
+              <textarea id="order-details" name="message" rows="5" placeholder="Your selected products and quantities will appear here. You can add delivery details too." required></textarea>
+            </label>
+          </div>
+          <button class="submit-button" type="submit">Send order request</button>
+          <p class="cart-note">Submitting sends an order request; the seller will confirm availability and final pricing.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div>
+      <a class="brand footer-brand" href="#">🌱 Fresh Farm <b>Market</b></a>
+      <p>Fresh choices for happy homes.</p>
+    </div>
+    <div>
+      <b>Contact</b>
+      <p>Phone: 7904960995, 9994040749</p>
+      <p>Email: nk230451@gmail.com</p>
+      <p>Location: Katpadi, Vellore – 632059</p>
+    </div>
+    <p class="copyright">© <span id="year"></span> Fresh Farm Market. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // These are sample catalogue prices. Update them to your actual selling prices.
+    const products = [
+      { id: 1, name: "Tomato", category: "Vegetables", emoji: "🍅", price: 30, unit: "per kg" },
+      { id: 2, name: "Carrot", category: "Vegetables", emoji: "🥕", price: 50, unit: "per kg" },
+      { id: 3, name: "Spinach", category: "Vegetables", emoji: "🥬", price: 20, unit: "per bunch" },
+      { id: 4, name: "Potato", category: "Vegetables", emoji: "🥔", price: 35, unit: "per kg" },
+      { id: 5, name: "Apple", category: "Fruits", emoji: "🍎", price: 120, unit: "per kg" },
+      { id: 6, name: "Orange", category: "Fruits", emoji: "🍊", price: 70, unit: "per kg" },
+      { id: 7, name: "Banana", category: "Fruits", emoji: "🍌", price: 50, unit: "per dozen" },
+      { id: 8, name: "Mango", category: "Fruits", emoji: "🥭", price: 80, unit: "per kg" },
+      { id: 9, name: "Avocado", category: "Fruits", emoji: "🥑", price: 90, unit: "each" }
+    ];
+
+    const cart = new Map();
+    let activeCategory = "All";
+    const productGrid = document.getElementById("product-grid");
+    const searchInput = document.getElementById("search");
+    const cartCount = document.getElementById("cart-count");
+    const orderDetails = document.getElementById("order-details");
+
+    function renderProducts() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const filtered = products.filter(product =>
+        (activeCategory === "All" || product.category === activeCategory) &&
+        product.name.toLowerCase().includes(searchTerm)
+      );
+
+      productGrid.innerHTML = filtered.length ? filtered.map(product => `
+        <article class="product-card">
+          <div class="product-picture" aria-hidden="true">${product.emoji}</div>
+          <h3>${product.name}</h3>
+          <div class="product-meta">
+            <span><span class="price">₹${product.price}</span> <span class="unit">${product.unit}</span></span>
+            <button class="add-button" type="button" data-add="${product.id}">Add to cart</button>
+          </div>
+        </article>
+      `).join("") : "<p>No products found. Try another search.</p>";
+    }
+
+    function updateCart() {
+      const quantity = [...cart.values()].reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = quantity;
+      const lines = [...cart.values()].map(item =>
+        `${item.product.name} — ${item.quantity} × ₹${item.product.price} (${item.product.unit})`
+      );
+      const total = [...cart.values()].reduce((sum, item) =>
+        sum + item.quantity * item.product.price, 0
+      );
+      orderDetails.value = lines.length
+        ? `${lines.join("\n")}\n\nEstimated total: ₹${total}\n\nDelivery address / notes: `
+        : "";
+    }
+
+    productGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const product = products.find(item => item.id === Number(button.dataset.add));
+      const existing = cart.get(product.id);
+      cart.set(product.id, { product, quantity: existing ? existing.quantity + 1 : 1 });
+      updateCart();
+      button.textContent = "Added ✓";
+      window.setTimeout(() => { button.textContent = "Add to cart"; }, 900);
+    });
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        document.querySelectorAll(".filter").forEach(item =>
+          item.classList.toggle("active", item === button)
+        );
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+    document.getElementById("cart-toggle").addEventListener("click", () => {
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+      if (cart.size === 0) orderDetails.focus();
+    });
+    document.getElementById("order-form").addEventListener("submit", event => {
+      if (cart.size === 0) {
+        event.preventDefault();
+        alert("Please add at least one product to your cart before sending your order.");
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
