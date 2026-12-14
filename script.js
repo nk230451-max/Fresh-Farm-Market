@@ -1,6 +1,5 @@
 const PHONE_NUMBER = "919994040749";
-const MIN_DELIVERY_ORDER = 200; // ₹200 min for Home Delivery; ₹0 for Farm Pickup
-const DELIVERY_RADIUS = "Within 5 km of Katpadi / VIT";
+const MIN_DELIVERY_ORDER = 200; // ₹200 min items subtotal for Home Delivery; ₹0 for Farm Pickup
 
 // Easy Daily Product List (Edit prices, stock, or add items here)
 const products = [
@@ -35,7 +34,12 @@ const searchInput = document.getElementById("searchInput");
 const itemCount = document.getElementById("itemCount");
 const cartCount = document.getElementById("cartCount");
 const cartItems = document.getElementById("cartItems");
+const cartSubtotal = document.getElementById("cartSubtotal");
+const deliveryFeeText = document.getElementById("deliveryFeeText");
 const cartTotal = document.getElementById("cartTotal");
+const deliveryModeEl = document.getElementById("deliveryMode");
+const deliveryDistanceEl = document.getElementById("deliveryDistance");
+const custAddressEl = document.getElementById("custAddress");
 const drawer = document.getElementById("drawer");
 const shade = document.getElementById("shade");
 const toast = document.getElementById("toast");
@@ -109,12 +113,36 @@ function changeQty(id, delta) {
   updateCart();
 }
 
+function getDeliveryCharge(subtotal) {
+  if (subtotal === 0) return 0;
+  if (!deliveryModeEl || deliveryModeEl.value !== "Home Delivery") return 0;
+  return Number(deliveryDistanceEl?.value || 0);
+}
+
+function syncDeliveryFields() {
+  const isDelivery = deliveryModeEl && deliveryModeEl.value === "Home Delivery";
+  if (deliveryDistanceEl) {
+    deliveryDistanceEl.style.display = isDelivery ? "block" : "none";
+  }
+  if (custAddressEl) {
+    custAddressEl.style.display = isDelivery ? "block" : "none";
+  }
+  updateCart();
+}
+
 function updateCart() {
   localStorage.setItem("ffm_cart", JSON.stringify(cart));
   const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-  const totalAmt = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const deliveryCharge = getDeliveryCharge(subtotal);
+  const grandTotal = subtotal + deliveryCharge;
+
   cartCount.textContent = totalQty;
-  cartTotal.textContent = `₹${totalAmt}`;
+  if (cartSubtotal) cartSubtotal.textContent = `₹${subtotal}`;
+  if (deliveryFeeText) {
+    deliveryFeeText.textContent = deliveryCharge === 0 ? "Free (₹0)" : `₹${deliveryCharge}`;
+  }
+  cartTotal.textContent = `₹${grandTotal}`;
 
   if (cart.length === 0) {
     cartItems.innerHTML = `<p>Your basket is empty.</p>`;
@@ -151,43 +179,54 @@ document.getElementById("filterBar").addEventListener("click", e => {
 
 searchInput.addEventListener("input", renderProducts);
 
+if (deliveryModeEl) deliveryModeEl.addEventListener("change", syncDeliveryFields);
+if (deliveryDistanceEl) deliveryDistanceEl.addEventListener("change", updateCart);
+
 document.getElementById("openCart").onclick = () => { drawer.classList.add("open"); shade.classList.add("open"); };
 document.getElementById("closeCart").onclick = () => { drawer.classList.remove("open"); shade.classList.remove("open"); };
 shade.onclick = () => { drawer.classList.remove("open"); shade.classList.remove("open"); };
 document.getElementById("menuBtn").onclick = () => document.getElementById("navMenu").classList.toggle("show");
 
-// WhatsApp Order & Delivery Rule Script
+// WhatsApp Order & KM Delivery Rule Script
 document.getElementById("checkoutBtn").onclick = () => {
   if (cart.length === 0) return showToast("Your basket is empty!");
 
   const name = document.getElementById("custName").value.trim() || "Not provided";
-  const mode = document.getElementById("deliveryMode").value;
-  const address = document.getElementById("custAddress").value.trim();
-  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const mode = deliveryModeEl ? deliveryModeEl.value : "Home Delivery";
+  const address = custAddressEl ? custAddressEl.value.trim() : "";
+  const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const deliveryCharge = getDeliveryCharge(subtotal);
+  const grandTotal = subtotal + deliveryCharge;
 
-  if (mode === "Home Delivery" && total < MIN_DELIVERY_ORDER) {
-    alert(`Minimum order for Home Delivery (${DELIVERY_RADIUS}) is ₹${MIN_DELIVERY_ORDER}. Please add ₹${MIN_DELIVERY_ORDER - total} more or select Farm Pickup.`);
+  if (mode === "Home Delivery" && subtotal < MIN_DELIVERY_ORDER) {
+    alert(`Minimum order for Home Delivery is ₹${MIN_DELIVERY_ORDER}. Please add ₹${MIN_DELIVERY_ORDER - subtotal} more or select Farm Pickup.`);
     return;
   }
 
   if (mode === "Home Delivery" && !address) {
     alert("Please enter your delivery area or address in Katpadi / Vellore.");
-    document.getElementById("custAddress").focus();
+    custAddressEl?.focus();
     return;
   }
+
+  const distanceLabel = deliveryDistanceEl
+    ? deliveryDistanceEl.options[deliveryDistanceEl.selectedIndex].text
+    : "";
 
   const lines = cart.map((i, idx) =>
     `${idx + 1}. ${i.name}${i.tamil ? ` (${i.tamil})` : ""}: ${i.qty} × ₹${i.price} [${i.unit}] = ₹${i.price * i.qty}`
   ).join("\n");
 
   const deliveryInfo = mode === "Home Delivery"
-    ? `Delivery Zone: ${DELIVERY_RADIUS}\nAddress / Area: ${address}`
-    : `Pickup Location: Katpadi, Vellore - 632059`;
+    ? `*${distanceLabel}*\n*Delivery Charge:* ₹${deliveryCharge}\n*Address / Area:* ${address}`
+    : `*Pickup Location:* Katpadi, Vellore - 632059 (₹0 Delivery)`;
 
   const message =
     `🌿 *NEW ORDER — FRESH FARM MARKET*\n\n` +
     `${lines}\n\n` +
-    `*Estimated Total:* ₹${total}\n\n` +
+    `*Items Subtotal:* ₹${subtotal}\n` +
+    `*Delivery Charge:* ₹${deliveryCharge}\n` +
+    `*Estimated Total:* ₹${grandTotal}\n\n` +
     `*Customer Name:* ${name}\n` +
     `*Order Type:* ${mode}\n` +
     `${deliveryInfo}\n\n` +
@@ -197,4 +236,4 @@ document.getElementById("checkoutBtn").onclick = () => {
 };
 
 renderProducts();
-updateCart();
+syncDeliveryFields();
