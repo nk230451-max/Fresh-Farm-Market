@@ -14,6 +14,15 @@
       padding: 9px 12px; font: inherit; font-size: 13px; outline-color: #1d633d;
       background: #fff; color: #174b32;
     }
+    .rider-badge {
+      background: #f2f6ec; border: 1px dashed #9ec3ab; border-radius: 10px;
+      padding: 8px 10px; font-size: 12px; color: #174b32; line-height: 1.4;
+    }
+    .dispatch-btn {
+      width: 100%; margin-top: 8px; padding: 10px 14px; border-radius: 12px;
+      border: 1.5px solid #174b32; background: #f2f6ec; color: #174b32;
+      font: inherit; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
     .contact-grid {
       max-width: 1080px; margin: 0 auto 75px; padding: 0 24px;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
@@ -64,7 +73,7 @@
       <h1>Fresh <em>fruits</em> & <em>vegetables</em> from our farm.</h1>
       <p>Order daily-harvested vegetables, fresh fruits, tender coconuts, and healthy tree saplings directly with zero middlemen.</p>
       <a href="#market" class="btn">Browse Fruits & Vegetables</a>
-      <div class="proof">✓ Farm-fresh daily • ✓ Direct WhatsApp order • ✓ Pickup & local delivery</div>
+      <div class="proof">✓ Farm-fresh daily • ✓ Direct WhatsApp order • ✓ Local delivery partner</div>
     </div>
     <div class="hero-art">
       <div class="sun"></div>
@@ -139,16 +148,16 @@
       <a href="https://wa.me/919994040749" target="_blank">Chat on WhatsApp →</a>
     </div>
     <div class="contact-card">
-      <span>✉️</span>
-      <h3>Email Inquiries</h3>
-      <p>Send bulk sapling requests or general inquiries anytime.</p>
-      <a href="mailto:nk230451@gmail.com">nk230451@gmail.com</a>
+      <span>🛵</span>
+      <h3>Local Delivery Partners</h3>
+      <p>Fast bike delivery for daily produce & mini-auto support for bulk saplings across Katpadi & Vellore.</p>
+      <a href="#market">Order with Local Rider →</a>
     </div>
     <div class="contact-card">
       <span>📍</span>
       <h3>Farm Address</h3>
       <p>Katpadi, Vellore - 632059, Tamil Nadu</p>
-      <a href="#market">Farm Pickup & Local Delivery Available</a>
+      <a href="mailto:nk230451@gmail.com">nk230451@gmail.com</a>
     </div>
   </section>
 
@@ -196,6 +205,7 @@
     <div class="checkout">
       <div class="cust-fields">
         <input type="text" id="custName" placeholder="Your Name" />
+        <input type="tel" id="custPhone" placeholder="Your Mobile / WhatsApp Number" />
         <select id="deliveryMode">
           <option value="Home Delivery">Home Delivery</option>
           <option value="Farm Pickup">Farm Pickup (Katpadi, Vellore)</option>
@@ -206,8 +216,16 @@
           <option value="50">Distance: 6 – 10 km (Vellore Town / Sathuvachari) — ₹50</option>
           <option value="80">Distance: 10 – 15 km (Outskirts) — ₹80</option>
         </select>
-        <input type="text" id="custAddress" placeholder="Delivery Area / Street Address" />
+        <select id="deliveryPartner"></select>
+        <select id="deliverySlot">
+          <option value="Morning (7:00 AM – 10:00 AM)">Slot: Morning (7:00 AM – 10:00 AM)</option>
+          <option value="Evening (4:00 PM – 7:00 PM)">Slot: Evening (4:00 PM – 7:00 PM)</option>
+          <option value="Express (Within 2 Hours)">Slot: Express (Within 2 Hours)</option>
+        </select>
+        <input type="text" id="custAddress" placeholder="Delivery Area / Street Address / Landmark" />
+        <div class="rider-badge" id="riderInfoBox"></div>
       </div>
+
       <div class="total" style="font-size:14px;font-weight:600;margin-bottom:4px;">
         <span>Items Subtotal</span>
         <span id="cartSubtotal">₹0</span>
@@ -220,8 +238,11 @@
         <span>Estimated Total</span>
         <b id="cartTotal">₹0</b>
       </div>
-      <p>Final weight & exact KM distance confirmed via WhatsApp (+91 99940 40749).</p>
+      <p>Order goes to Farm (+91 99940 40749) & assigns your local delivery partner.</p>
       <button class="btn" id="checkoutBtn">Order via WhatsApp</button>
+      <button type="button" class="dispatch-btn" id="dispatchPartnerBtn" style="display:none;">
+        🛵 Forward Dispatch to Delivery Partner
+      </button>
     </div>
   </aside>
 
