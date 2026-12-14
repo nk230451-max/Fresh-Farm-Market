@@ -1,22 +1,33 @@
-const PHONE_NUMBER = "917904960995";
+const PHONE_NUMBER = "919994040749";
 
 const products = [
-  { id: 1, name: "Coconut Sapling (Tall / Hybrid)", cat: "saplings", price: 150, unit: "1 sapling", tag: "POPULAR", emoji: "🌴" },
-  { id: 2, name: "Grafted Orange Sapling", cat: "saplings", price: 180, unit: "1 plant", tag: "GRAFTED", emoji: "🍊" },
-  { id: 3, name: "Indian Cork Tree (Mara Malli)", cat: "saplings", price: 120, unit: "6–9 ft sapling", tag: "SHADE TREE", emoji: "🌳" },
-  { id: 4, name: "Fresh Tender Coconut", cat: "fruits", price: 45, unit: "per piece", tag: "FRESH", emoji: "🥥" },
-  { id: 5, name: "Country Tomato", cat: "vegetables", price: 30, unit: "per kg", tag: "ORGANIC", emoji: "🍅" },
-  { id: 6, name: "Farm Carrot", cat: "vegetables", price: 50, unit: "per kg", tag: "FRESH", emoji: "🥕" },
-  { id: 7, name: "Fresh Spinach (Keerai)", cat: "vegetables", price: 20, unit: "1 bunch", tag: "DAILY HARVEST", emoji: "🥬" },
-  { id: 8, name: "Potato", cat: "vegetables", price: 35, unit: "per kg", tag: "FARM STOCK", emoji: "🥔" },
-  { id: 9, name: "Red Onion", cat: "vegetables", price: 40, unit: "per kg", tag: "FARM STOCK", emoji: "🧅" },
-  { id: 10, name: "Cucumber", cat: "vegetables", price: 30, unit: "per kg", tag: "FRESH", emoji: "🥒" }
+  // Fruits
+  { id: 1, name: "Fresh Tender Coconut", cat: "fruits", price: 45, unit: "per piece", tag: "FRUIT", emoji: "🥥" },
+  { id: 2, name: "Farm Banana (Yelakki / Robusta)", cat: "fruits", price: 60, unit: "per dozen", tag: "FRUIT", emoji: "🍌" },
+  { id: 3, name: "Fresh Papaya", cat: "fruits", price: 40, unit: "per kg", tag: "FRUIT", emoji: "🍈" },
+  { id: 4, name: "Sweet Guava", cat: "fruits", price: 50, unit: "per kg", tag: "FRUIT", emoji: "🍐" },
+  { id: 5, name: "Farm Orange / Citrus", cat: "fruits", price: 80, unit: "per kg", tag: "FRUIT", emoji: "🍊" },
+
+  // Vegetables
+  { id: 6, name: "Country Tomato", cat: "vegetables", price: 30, unit: "per kg", tag: "VEGETABLE", emoji: "🍅" },
+  { id: 7, name: "Farm Brinjal", cat: "vegetables", price: 35, unit: "per kg", tag: "VEGETABLE", emoji: "🍆" },
+  { id: 8, name: "Ladies Finger (Okra)", cat: "vegetables", price: 40, unit: "per kg", tag: "VEGETABLE", emoji: "🫛" },
+  { id: 9, name: "Fresh Spinach (Keerai)", cat: "vegetables", price: 20, unit: "1 bunch", tag: "VEGETABLE", emoji: "🥬" },
+  { id: 10, name: "Red Onion", cat: "vegetables", price: 40, unit: "per kg", tag: "VEGETABLE", emoji: "🧅" },
+  { id: 11, name: "Potato", cat: "vegetables", price: 35, unit: "per kg", tag: "VEGETABLE", emoji: "🥔" },
+  { id: 12, name: "Cucumber", cat: "vegetables", price: 30, unit: "per kg", tag: "VEGETABLE", emoji: "🥒" },
+
+  // Tree Saplings
+  { id: 13, name: "Coconut Sapling (Tall / Hybrid)", cat: "saplings", price: 150, unit: "1 sapling", tag: "SAPLING", emoji: "🌴" },
+  { id: 14, name: "Grafted Orange Sapling", cat: "saplings", price: 180, unit: "1 plant", tag: "SAPLING", emoji: "🍊" },
+  { id: 15, name: "Indian Cork Tree (Mara Malli)", cat: "saplings", price: 120, unit: "6–9 ft sapling", tag: "SAPLING", emoji: "🌳" }
 ];
 
 let cart = [];
 let activeCat = "all";
 
 const grid = document.getElementById("productGrid");
+const priceTableBody = document.getElementById("priceTableBody");
 const searchInput = document.getElementById("searchInput");
 const itemCount = document.getElementById("itemCount");
 const cartCount = document.getElementById("cartCount");
@@ -35,6 +46,7 @@ function renderProducts() {
   });
 
   itemCount.textContent = `Showing ${filtered.length} item${filtered.length === 1 ? "" : "s"}`;
+
   grid.innerHTML = filtered.map(p => `
     <div class="card">
       <div class="picture">
@@ -49,6 +61,24 @@ function renderProducts() {
       </div>
     </div>
   `).join("");
+
+  priceTableBody.innerHTML = filtered.map(p => `
+    <tr>
+      <td style="text-transform:capitalize;">${p.cat}</td>
+      <td>${p.emoji} ${p.name}</td>
+      <td>${p.unit}</td>
+      <td><strong>₹${p.price}</strong></td>
+    </tr>
+  `).join("");
+}
+
+function selectTab(cat) {
+  activeCat = cat;
+  document.querySelectorAll("#filterBar button").forEach(b => {
+    b.classList.toggle("active", b.dataset.cat === cat);
+  });
+  document.getElementById("navMenu").classList.remove("show");
+  renderProducts();
 }
 
 function addToCart(id) {
@@ -106,25 +136,19 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove("show"), 2000);
 }
 
-// Filters & Search
 document.getElementById("filterBar").addEventListener("click", e => {
   if (e.target.tagName === "BUTTON") {
-    document.querySelectorAll("#filterBar button").forEach(b => b.classList.remove("active"));
-    e.target.classList.add("active");
-    activeCat = e.target.dataset.cat;
-    renderProducts();
+    selectTab(e.target.dataset.cat);
   }
 });
 
 searchInput.addEventListener("input", renderProducts);
 
-// Drawer & Mobile Menu
 document.getElementById("openCart").onclick = () => { drawer.classList.add("open"); shade.classList.add("open"); };
 document.getElementById("closeCart").onclick = () => { drawer.classList.remove("open"); shade.classList.remove("open"); };
 shade.onclick = () => { drawer.classList.remove("open"); shade.classList.remove("open"); };
 document.getElementById("menuBtn").onclick = () => document.getElementById("navMenu").classList.toggle("show");
 
-// WhatsApp Checkout with Customer Name & Delivery Details
 document.getElementById("checkoutBtn").onclick = () => {
   if (cart.length === 0) return showToast("Your basket is empty!");
 
@@ -148,3 +172,4 @@ document.getElementById("checkoutBtn").onclick = () => {
 };
 
 renderProducts();
+    
