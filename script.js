@@ -2,7 +2,15 @@ const PHONE_NUMBER = "919994040749";
 const MIN_DELIVERY_ORDER = 200; // ₹200 min items subtotal for Home Delivery; ₹0 for Farm Pickup
 
 // ==========================================
-// 1. LOCAL DELIVERY PARTNERS (Edit names & WhatsApp numbers here)
+// 1. AUTO PRICE UPDATE FROM GOOGLE SHEETS CSV (Optional)
+// Paste your published Google Sheets CSV link below to auto-update prices & stock.
+// Leave empty ("") to use the built-in prices below.
+// Columns expected in Sheet: id, price, stock (optional: name, tamil, unit)
+// ==========================================
+const PRICE_SHEET_CSV_URL = "";
+
+// ==========================================
+// 2. LOCAL DELIVERY PARTNERS (Edit names & WhatsApp numbers here)
 // ==========================================
 const DELIVERY_PARTNERS = [
   {
@@ -32,7 +40,7 @@ const DELIVERY_PARTNERS = [
 ];
 
 // ==========================================
-// 2. EASY DAILY PRODUCT LIST
+// 3. DEFAULT / FALLBACK PRODUCT LIST
 // ==========================================
 const products = [
   // Fruits
@@ -79,6 +87,86 @@ const dispatchPartnerBtn = document.getElementById("dispatchPartnerBtn");
 const drawer = document.getElementById("drawer");
 const shade = document.getElementById("shade");
 const toast = document.getElementById("toast");
+
+// ==========================================
+// 4. AUTO PRICE SYNC FROM GOOGLE SHEETS CSV
+// ==========================================
+function parseCsvRow(line) {
+  const cells = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      cells.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  cells.push(current.trim());
+  return cells;
+}
+
+async function syncPricesFromSheet() {
+  if (!PRICE_SHEET_CSV_URL) return;
+  try {
+    const bustUrl = `${PRICE_SHEET_CSV_URL}${PRICE_SHEET_CSV_URL.includes("?") ? "&" : "?"}t=${Date.now()}`;
+    const res = await fetch(bustUrl, { cache: "no-store" });
+    if (!res.ok) return;
+
+    const csvText = await res.text();
+    const rows = csvText.split(/\r?\n/).map(r => r.trim()).filter(Boolean);
+    if (rows.length < 2) return;
+
+    const headers = parseCsvRow(rows[0]).map(h => h.toLowerCase());
+    const idIdx = headers.indexOf("id");
+    const priceIdx = headers.indexOf("price");
+    const stockIdx = headers.indexOf("stock");
+    const nameIdx = headers.indexOf("name");
+    const tamilIdx = headers.indexOf("tamil");
+    const unitIdx = headers.indexOf("unit");
+
+    if (idIdx === -1 || priceIdx === -1) return;
+
+    let updatedAny = false;
+    for (let r = 1; r < rows.length; r++) {
+      const cols = parseCsvRow(rows[r]);
+      const idNum = Number(cols[idIdx]);
+      const newPrice = Number(cols[priceIdx]);
+      if (!idNum || Number.isNaN(newPrice) || newPrice <= 0) continue;
+
+      const prod = products.find(p => Number(p.id) === idNum);
+      if (prod) {
+        prod.price = newPrice;
+        if (stockIdx !== -1 && cols[stockIdx]) prod.stock = cols[stockIdx];
+        if (nameIdx !== -1 && cols[nameIdx]) prod.name = cols[nameIdx];
+        if (tamilIdx !== -1 && cols[tamilIdx]) prod.tamil = cols[tamilIdx];
+        if (unitIdx !== -1 && cols[unitIdx]) prod.unit = cols[unitIdx];
+
+        // Also keep cart item prices in sync if already in basket
+        cart.forEach(item => {
+          if (Number(item.id) === idNum) {
+            item.price = newPrice;
+            item.name = prod.name;
+            item.tamil = prod.tamil;
+            item.unit = prod.unit;
+          }
+        });
+        updatedAny = true;
+      }
+    }
+
+    if (updatedAny) {
+      renderProducts();
+      updateCart();
+    }
+  } catch (err) {
+    // Fallback silently to default products list
+  }
+}
 
 // Populate Delivery Partner Dropdown
 function initDeliveryPartners() {
@@ -347,3 +435,9 @@ if (dispatchPartnerBtn) {
 initDeliveryPartners();
 renderProducts();
 syncDeliveryFields();
+syncPricesFromSheet();
+
+// Auto-update footer copyright year every year
+const yearEl = document.getElementById("yearNow");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+        
