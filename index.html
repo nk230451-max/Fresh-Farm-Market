@@ -1,26 +1,175 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Fresh Farm Market — fresh vegetables and fruits in Katpadi, Vellore.">
-<title>Fresh Farm Market | Farm Fresh Produce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Farm Market — Direct From Our Farm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cust-fields { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .cust-fields input, .cust-fields select {
+      width: 100%; border: 1px solid #dfe8dd; border-radius: 10px;
+      padding: 9px 12px; font: inherit; font-size: 13px; outline-color: #1d633d;
+    }
+  </style>
 </head>
 <body>
-<div class="topline">Fresh from the farm · Local service in and around Katpadi</div>
-<header><a class="logo" href="#home">🌱 <span>Fresh Farm <b>Market</b><small>GOOD FOOD, GROWN WITH CARE</small></span></a>
-<button class="menu" id="menu">☰</button><nav id="nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#story">Our farm</a><a href="#contact">Contact</a></nav>
-<button class="cart-open" id="cart-open">🛒 Cart <b id="count">0</b></button></header>
-<main>
-<section class="hero" id="home"><div><span class="pill">🌿 FRESHNESS YOU CAN TRUST</span><h1>From our farm<br>to <em>your table.</em></h1><p>Bring home fresh vegetables and seasonal fruits. Simple shopping, honest produce, and friendly local service.</p><a class="btn" href="#shop">Shop produce →</a><div class="proof">✓ Fresh selections　 ✓ Local service　 ✓ Easy ordering</div></div>
-<div class="hero-art"><div class="sun"></div><div class="bowl">🥬 🍅 🥕 🍊 🥑</div><div class="note">🌾 <span><b>Fresh picks</b><small>Selected with care</small></span></div></div></section>
-<section class="benefits"><article>🌱 <span><b>Farm fresh</b><small>Carefully selected produce</small></span></article><article>📍 <span><b>Locally focused</b><small>Serving Katpadi and Vellore</small></span></article><article>💚 <span><b>Easy ordering</b><small>Order directly with us</small></span></article></section>
-<section class="section" id="shop"><div class="heading"><div><label>THE FRESH COLLECTION</label><h2>Good things <em>in season.</em></h2><p>Pick your favourites and add them to your basket.</p></div><input id="search" type="search" placeholder="Search produce..." aria-label="Search produce"></div>
-<div class="filters"><button class="active" data-filter="All">All produce</button><button data-filter="Vegetables">Vegetables</button><button data-filter="Fruits">Fruits</button><small>Sample catalogue · Prices in ₹</small></div><div class="products" id="products"></div><p id="empty" hidden>No products match your search.</p></section>
-<section class="story section" id="story"><div class="story-art">🌾<span>GROWN WITH CARE</span></div><div><label>A LITTLE ABOUT US</label><h2>Fresh choices for <em>happy homes.</em></h2><p>Fresh Farm Market makes it easier to bring fruits and vegetables to your family. Browse our catalogue, choose what you need, and send your order directly to us.</p><a href="#contact" class="textlink">Get in touch →</a></div></section>
-<section class="banner"><div><label>READY TO FILL YOUR BASKET?</label><h2>Your next fresh meal starts here.</h2><p>Add products to your cart and send your order through WhatsApp.</p></div><a class="lightbtn" href="#shop">Start shopping →</a></section>
-</main>
-<footer id="contact"><div><a class="logo" href="#home">🌱 <span>Fresh Farm <b>Market</b><small>GOOD FOOD, GROWN WITH CARE</small></span></a><p>Fresh choices for happy homes.</p></div><div><b>Contact us</b><p>Katpadi, Vellore – 632059</p><p><a href="tel:7904960995">7904960995</a> · <a href="tel:9994040749">9994040749</a></p><a href="mailto:nk230451@gmail.com">nk230451@gmail.com</a></div><small class="copyright">© <span id="year"></span> Fresh Farm Market. All rights reserved.</small></footer>
-<div class="shade" id="shade"></div><aside class="drawer" id="drawer"><div class="drawerhead"><div><label>YOUR BASKET</label><h2>Shopping cart</h2></div><button id="close">×</button></div><div id="items" class="items"><p>Your basket is empty. Add some fresh picks!</p></div><div class="checkout"><div class="total">Estimated total <b id="total">₹0</b></div><p>Availability and final prices will be confirmed by our team.</p><button class="btn" id="order">Order on WhatsApp →</button></div></aside><div class="toast" id="toast"></div>
-</body></html>
+
+  <div class="topline">🌱 FRESH HARVEST & HEALTHY SAPLINGS • DIRECT FARM DELIVERY</div>
+
+  <header>
+    <a href="#" class="logo">
+      <span>🌿</span>
+      <div>
+        Fresh Farm
+        <small>TREES & PRODUCE</small>
+      </div>
+    </a>
+    <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+    <nav id="navMenu">
+      <a href="#market">Shop Produce</a>
+      <a href="#story">Our Farm</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-open" id="openCart">Cart <b id="cartCount">0</b></button>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="pill">100% NATURAL • GROWN WITH CARE</span>
+      <h1>Fresh from our <em>soil</em> to your home.</h1>
+      <p>Order farm-fresh vegetables, tender coconuts, and healthy fruit & timber saplings grown sustainably in Katpadi & Vellore.</p>
+      <a href="#market" class="btn">Explore Harvest</a>
+      <div class="proof">✓ Direct from farm • ✓ Hand-picked daily • ✓ Healthy root saplings</div>
+    </div>
+    <div class="hero-art">
+      <div class="sun"></div>
+      <div class="bowl">🥥🥬🍊</div>
+      <div class="note">
+        <span>🌱</span>
+        <div>
+          <b>Harvested Today</b>
+          <small>Ready for pickup or local delivery</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <article>
+      <span>🚜</span>
+      <div>
+        <b>Zero Middlemen</b>
+        <small>Straight from our farm to your doorstep</small>
+      </div>
+    </article>
+    <article>
+      <span>🌳</span>
+      <div>
+        <b>Strong Saplings</b>
+        <small>Grafted & native trees ready for planting</small>
+      </div>
+    </article>
+    <article>
+      <span>💧</span>
+      <div>
+        <b>Cleanly Grown</b>
+        <small>Natural soil care & fresh borewell irrigation</small>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" id="market">
+    <div class="heading">
+      <div>
+        <label>FARM CATALOG</label>
+        <h2>Today's <em>Available</em> Stock</h2>
+      </div>
+      <input type="search" id="searchInput" placeholder="Search vegetables, saplings..." />
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button class="active" data-cat="all">All Items</button>
+      <button data-cat="vegetables">Vegetables</button>
+      <button data-cat="fruits">Fruits & Coconuts</button>
+      <button data-cat="saplings">Tree Saplings</button>
+      <small id="itemCount">Showing items</small>
+    </div>
+
+    <div class="products" id="productGrid"></div>
+  </section>
+
+  <section class="section story" id="story">
+    <div class="story-art">
+      🌴
+      <span>KATPADI • VELLORE</span>
+    </div>
+    <div>
+      <label>ABOUT OUR FARM</label>
+      <h2>Rooted in <em>honest</em> farming.</h2>
+      <p>We cultivate seasonal vegetables, coconut palms, grafted fruit trees, and native shade & timber saplings. Every order is harvested fresh or carefully packed from our nursery.</p>
+      <a href="#contact" class="textlink">Ask about bulk sapling orders →</a>
+    </div>
+  </section>
+
+  <section class="banner" id="contact">
+    <div>
+      <label>BULK & DIRECT ORDERS</label>
+      <h2>Need saplings for your land or farm?</h2>
+      <p>Message us directly on WhatsApp for bulk tree orders and seasonal harvest availability.</p>
+    </div>
+    <a href="https://wa.me/917904960995" target="_blank" class="lightbtn">Chat on WhatsApp</a>
+  </section>
+
+  <footer>
+    <div>
+      <a href="#" class="logo">🌿 Fresh Farm</a>
+      <p>Fresh vegetables, coconuts, and healthy tree saplings straight from our farm.</p>
+    </div>
+    <div>
+      <label>QUICK LINKS</label><br /><br />
+      <a href="#market">Shop Catalog</a><br />
+      <a href="#story">Our Story</a><br />
+      <a href="#contact">Bulk Inquiries</a>
+    </div>
+    <div class="copyright">© 2026 Fresh Farm Market. All rights reserved.</div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="shade" id="shade"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawerhead">
+      <div>
+        <label>YOUR BASKET</label>
+        <h2>Farm Order</h2>
+      </div>
+      <button id="closeCart" aria-label="Close">×</button>
+    </div>
+    <div class="items" id="cartItems">
+      <p>Your basket is empty.</p>
+    </div>
+    <div class="checkout">
+      <div class="cust-fields">
+        <input type="text" id="custName" placeholder="Your Name" />
+        <select id="deliveryMode">
+          <option value="Home Delivery">Home Delivery</option>
+          <option value="Farm Pickup">Farm Pickup</option>
+        </select>
+        <input type="text" id="custAddress" placeholder="Delivery Area / Address (e.g., Katpadi, Vellore)" />
+      </div>
+      <div class="total">
+        <span>Estimated Total</span>
+        <b id="cartTotal">₹0</b>
+      </div>
+      <p>Final weight & delivery confirmed via WhatsApp.</p>
+      <button class="btn" id="checkoutBtn">Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Added to basket</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
