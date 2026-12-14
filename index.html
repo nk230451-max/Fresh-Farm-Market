@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fresh Farm Market — Direct From Our Farm</title>
+  <title>Fresh Farm Market — Fruits, Vegetables & Saplings</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
@@ -13,24 +13,45 @@
       width: 100%; border: 1px solid #dfe8dd; border-radius: 10px;
       padding: 9px 12px; font: inherit; font-size: 13px; outline-color: #1d633d;
     }
+    .contact-grid {
+      max-width: 1080px; margin: 0 auto 75px; padding: 0 24px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .contact-card {
+      background: #f2f6ec; border: 1px solid #dce7dc; border-radius: 18px; padding: 22px;
+    }
+    .contact-card h3 { margin: 8px 0 6px; color: #174b32; font-size: 18px; }
+    .contact-card p { margin: 0 0 12px; color: #53685a; font-size: 14px; }
+    .contact-card a { color: #1d633d; font-weight: 800; text-decoration: none; word-break: break-word; }
+    .price-table-wrap {
+      margin-top: 32px; border: 1px solid #edf0e9; border-radius: 16px; overflow: hidden;
+    }
+    .price-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .price-table th { background: #174b32; color: white; text-align: left; padding: 12px 16px; }
+    .price-table td { padding: 11px 16px; border-bottom: 1px solid #edf0e9; color: #26372b; }
+    .price-table tr:last-child td { border-bottom: none; }
+    @media (max-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="topline">🌱 FRESH HARVEST & HEALTHY SAPLINGS • DIRECT FARM DELIVERY</div>
+  <div class="topline">🌱 FRESH FRUITS, VEGETABLES & SAPLINGS • CALL / WHATSAPP: +91 99940 40749</div>
 
   <header>
     <a href="#" class="logo">
       <span>🌿</span>
       <div>
         Fresh Farm
-        <small>TREES & PRODUCE</small>
+        <small>FRUITS • VEGETABLES • TREES</small>
       </div>
     </a>
     <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
     <nav id="navMenu">
-      <a href="#market">Shop Produce</a>
-      <a href="#story">Our Farm</a>
+      <a href="#market" onclick="selectTab('fruits')">Fruits</a>
+      <a href="#market" onclick="selectTab('vegetables')">Vegetables</a>
+      <a href="#price-catalog">Price Catalog</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="cart-open" id="openCart">Cart <b id="cartCount">0</b></button>
@@ -38,103 +59,124 @@
 
   <section class="hero">
     <div>
-      <span class="pill">100% NATURAL • GROWN WITH CARE</span>
-      <h1>Fresh from our <em>soil</em> to your home.</h1>
-      <p>Order farm-fresh vegetables, tender coconuts, and healthy fruit & timber saplings grown sustainably in Katpadi & Vellore.</p>
-      <a href="#market" class="btn">Explore Harvest</a>
-      <div class="proof">✓ Direct from farm • ✓ Hand-picked daily • ✓ Healthy root saplings</div>
+      <span class="pill">DIRECT FARM HARVEST • KATPADI, VELLORE 632059</span>
+      <h1>Fresh <em>fruits</em> & <em>vegetables</em> from our farm.</h1>
+      <p>Order daily-harvested vegetables, fresh fruits, tender coconuts, and healthy tree saplings directly with zero middlemen.</p>
+      <a href="#market" class="btn">Browse Fruits & Vegetables</a>
+      <div class="proof">✓ Farm-fresh daily • ✓ Direct WhatsApp order • ✓ Pickup & local delivery</div>
     </div>
     <div class="hero-art">
       <div class="sun"></div>
-      <div class="bowl">🥥🥬🍊</div>
+      <div class="bowl">🍌🍊🍅🥬</div>
       <div class="note">
-        <span>🌱</span>
+        <span>📞</span>
         <div>
-          <b>Harvested Today</b>
-          <small>Ready for pickup or local delivery</small>
+          <b>Direct Farm Line</b>
+          <small>+91 99940 40749</small>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="benefits">
-    <article>
-      <span>🚜</span>
-      <div>
-        <b>Zero Middlemen</b>
-        <small>Straight from our farm to your doorstep</small>
-      </div>
-    </article>
-    <article>
-      <span>🌳</span>
-      <div>
-        <b>Strong Saplings</b>
-        <small>Grafted & native trees ready for planting</small>
-      </div>
-    </article>
-    <article>
-      <span>💧</span>
-      <div>
-        <b>Cleanly Grown</b>
-        <small>Natural soil care & fresh borewell irrigation</small>
-      </div>
-    </article>
-  </section>
-
+  <!-- Main Fruits, Vegetables & Saplings Catalog -->
   <section class="section" id="market">
     <div class="heading">
       <div>
-        <label>FARM CATALOG</label>
-        <h2>Today's <em>Available</em> Stock</h2>
+        <label>TODAY'S HARVEST & PRICE LIST</label>
+        <h2>Fruits, <em>Vegetables</em> & Saplings</h2>
       </div>
-      <input type="search" id="searchInput" placeholder="Search vegetables, saplings..." />
+      <input type="search" id="searchInput" placeholder="Search fruits, vegetables..." />
     </div>
 
     <div class="filters" id="filterBar">
       <button class="active" data-cat="all">All Items</button>
-      <button data-cat="vegetables">Vegetables</button>
-      <button data-cat="fruits">Fruits & Coconuts</button>
-      <button data-cat="saplings">Tree Saplings</button>
+      <button data-cat="fruits">🍎 Fruits</button>
+      <button data-cat="vegetables">🥬 Vegetables</button>
+      <button data-cat="saplings">🌳 Tree Saplings</button>
       <small id="itemCount">Showing items</small>
     </div>
 
     <div class="products" id="productGrid"></div>
+
+    <!-- Full Quick-View Price Catalog Table -->
+    <div class="price-table-wrap" id="price-catalog">
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Item Name</th>
+            <th>Unit</th>
+            <th>Today's Price</th>
+          </tr>
+        </thead>
+        <tbody id="priceTableBody"></tbody>
+      </table>
+    </div>
   </section>
 
+  <!-- About Section -->
   <section class="section story" id="story">
     <div class="story-art">
       🌴
-      <span>KATPADI • VELLORE</span>
+      <span>KATPADI • VELLORE 632059</span>
     </div>
     <div>
-      <label>ABOUT OUR FARM</label>
-      <h2>Rooted in <em>honest</em> farming.</h2>
-      <p>We cultivate seasonal vegetables, coconut palms, grafted fruit trees, and native shade & timber saplings. Every order is harvested fresh or carefully packed from our nursery.</p>
-      <a href="#contact" class="textlink">Ask about bulk sapling orders →</a>
+      <label>OUR FARM</label>
+      <h2>Grown naturally, sold <em>directly</em>.</h2>
+      <p>We harvest seasonal fruits, fresh vegetables, tender coconuts, and nursery tree saplings directly from our farm in Katpadi, Vellore. Call, email, or message us anytime for daily harvest availability or bulk orders.</p>
+      <a href="#contact" class="textlink">View phone, email & farm address →</a>
     </div>
   </section>
 
-  <section class="banner" id="contact">
+  <!-- Contact Details Cards -->
+  <section class="contact-grid" id="contact">
+    <div class="contact-card">
+      <span>📞</span>
+      <h3>Phone & WhatsApp</h3>
+      <p>Call or message for today's stock, bulk orders, and delivery.</p>
+      <a href="tel:+919994040749">+91 99940 40749</a><br />
+      <a href="https://wa.me/919994040749" target="_blank">Chat on WhatsApp →</a>
+    </div>
+    <div class="contact-card">
+      <span>✉️</span>
+      <h3>Email Inquiries</h3>
+      <p>Send bulk sapling requests or general inquiries anytime.</p>
+      <a href="mailto:nk230451@gmail.com">nk230451@gmail.com</a>
+    </div>
+    <div class="contact-card">
+      <span>📍</span>
+      <h3>Farm Address</h3>
+      <p>Katpadi, Vellore - 632059, Tamil Nadu</p>
+      <a href="#market">Farm Pickup & Local Delivery Available</a>
+    </div>
+  </section>
+
+  <section class="banner">
     <div>
       <label>BULK & DIRECT ORDERS</label>
-      <h2>Need saplings for your land or farm?</h2>
-      <p>Message us directly on WhatsApp for bulk tree orders and seasonal harvest availability.</p>
+      <h2>Want daily vegetables or bulk tree saplings?</h2>
+      <p>Call or WhatsApp +91 99940 40749 for wholesale and farm-gate pricing.</p>
     </div>
-    <a href="https://wa.me/917904960995" target="_blank" class="lightbtn">Chat on WhatsApp</a>
+    <a href="https://wa.me/919994040749" target="_blank" class="lightbtn">WhatsApp Us Now</a>
   </section>
 
   <footer>
     <div>
-      <a href="#" class="logo">🌿 Fresh Farm</a>
-      <p>Fresh vegetables, coconuts, and healthy tree saplings straight from our farm.</p>
+      <a href="#" class="logo">🌿 Fresh Farm Market</a>
+      <p>Direct farm-fresh fruits, vegetables, coconuts, and healthy tree saplings.</p>
+      <p><strong>Address:</strong> Katpadi, Vellore - 632059</p>
+      <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919994040749">+91 99940 40749</a></p>
+      <p><strong>Email:</strong> <a href="mailto:nk230451@gmail.com">nk230451@gmail.com</a></p>
     </div>
     <div>
       <label>QUICK LINKS</label><br /><br />
-      <a href="#market">Shop Catalog</a><br />
-      <a href="#story">Our Story</a><br />
-      <a href="#contact">Bulk Inquiries</a>
+      <a href="#market" onclick="selectTab('fruits')">Fruits Catalog</a><br />
+      <a href="#market" onclick="selectTab('vegetables')">Vegetables Catalog</a><br />
+      <a href="#price-catalog">Full Price List</a><br />
+      <a href="https://wa.me/919994040749" target="_blank">WhatsApp: +91 99940 40749</a><br />
+      <a href="mailto:nk230451@gmail.com">Email: nk230451@gmail.com</a>
     </div>
-    <div class="copyright">© 2026 Fresh Farm Market. All rights reserved.</div>
+    <div class="copyright">© 2026 Fresh Farm Market • Katpadi, Vellore 632059. All rights reserved.</div>
   </footer>
 
   <!-- Cart Drawer -->
@@ -155,7 +197,7 @@
         <input type="text" id="custName" placeholder="Your Name" />
         <select id="deliveryMode">
           <option value="Home Delivery">Home Delivery</option>
-          <option value="Farm Pickup">Farm Pickup</option>
+          <option value="Farm Pickup">Farm Pickup (Katpadi, Vellore)</option>
         </select>
         <input type="text" id="custAddress" placeholder="Delivery Area / Address (e.g., Katpadi, Vellore)" />
       </div>
@@ -163,7 +205,7 @@
         <span>Estimated Total</span>
         <b id="cartTotal">₹0</b>
       </div>
-      <p>Final weight & delivery confirmed via WhatsApp.</p>
+      <p>Final weight & delivery confirmed via WhatsApp (+91 99940 40749).</p>
       <button class="btn" id="checkoutBtn">Order via WhatsApp</button>
     </div>
   </aside>
